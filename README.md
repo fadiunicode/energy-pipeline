@@ -1,5 +1,5 @@
 # energy-pipeline
-
+![tests](https://github.com/fadiunicode/energy-pipeline/actions/workflows/tests.yml/badge.svg)
 Builds an hourly table of electricity consumption and production in Provence-Alpes-Côte d'Azur,
 joined with the weather in Marseille, from the live open-data APIs or from a frozen copy.
 
