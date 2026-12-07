@@ -101,3 +101,20 @@ notebooks/               exploration only (archived, not maintained)
 data/frozen/             frozen copy of the data (in Git)
 data/processed/          pipeline output (not in Git)
 ```
+
+## Automation
+
+Two GitHub Actions workflows run in `.github/workflows/`:
+
+- **tests** (`tests.yml`): on every push and every pull request, runs `ruff check`,
+  `ruff format --check` and `pytest`. The badge at the top of this file shows the result.
+- **refresh data** (`refresh.yml`): every day at 05:17 UTC, runs the pipeline on the last
+  10 days from the live APIs and commits `data/processed/energy_hourly.parquet` if it changed.
+  It can also be started by hand: Actions > refresh data > Run workflow.
+
+Results are in the **Actions** tab of the repository. A failed run (for example a validation
+error) is marked in red and GitHub sends an email. Commits made by the scheduled run are
+signed `github-actions[bot]`.
+
+API keys are never written in the code: locally they go in a `.env` file (ignored by Git),
+on GitHub in Settings > Secrets and variables > Actions.
