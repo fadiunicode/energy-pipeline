@@ -2,6 +2,7 @@ import pandas as pd
 
 from energy_pipeline.transform import clean_consumption, clean_weather
 
+
 def raw_consumption(rows):
     """rows: list of (date_heure, nature, consommation)."""
     df = pd.DataFrame(rows, columns=["date_heure", "nature", "consommation"])
@@ -45,7 +46,6 @@ def test_clean_consumption_dst_day_has_24_hours():
     rows = [(t.isoformat(), "Données définitives", 3000) for t in times]
     result = clean_consumption(raw_consumption(rows))
     assert result["timestamp"].nunique() == 24
-
 
 
 def test_clean_weather_drops_negative_wind():
