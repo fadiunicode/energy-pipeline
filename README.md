@@ -118,3 +118,15 @@ signed `github-actions[bot]`.
 
 API keys are never written in the code: locally they go in a `.env` file (ignored by Git),
 on GitHub in Settings > Secrets and variables > Actions.
+
+## Application
+
+Start the app:
+
+```
+uv run streamlit run app/streamlit_app.py
+```
+
+It opens in the browser at http://localhost:8501 (Ctrl+C to stop).
+The app uses the table in `data/processed/` and the models in `models/`.
+To get the new data, run `git pull` and start the app again.
