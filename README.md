@@ -130,3 +130,18 @@ uv run streamlit run app/streamlit_app.py
 It opens in the browser at http://localhost:8501 (Ctrl+C to stop).
 The app uses the table in `data/processed/` and the models in `models/`.
 To get the new data, run `git pull` and start the app again.
+
+## Monitoring
+
+`uv run python -m energy_pipeline.monitoring` checks the hourly table and writes
+`reports/monitoring.json` (committed) and `reports/monitoring.html` (the full Evidently page,
+not committed). With `--check`, it stops with code 1 if a check fails.
+
+- Freshness: the last row must be less than 72 hours old.
+- Completeness: at most 2% of the hours of the last 30 days may be missing.
+- Drift: the last 30 days are compared with the same days one year earlier (Wasserstein
+  distance, threshold 0.1). Drift is reported but does not stop the workflow.
+
+The daily refresh runs these checks. A red run at "Monitor the data" means the table is stale
+or has a gap: read the CHECK FAILED line in the log. The full page is kept 14 days as an
+artifact of the run.
